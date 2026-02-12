@@ -1,0 +1,283 @@
+{
+  "datasets": [
+    {
+      "seed_id": "train_v2",
+      "name": "training_data_v2",
+      "description": "ML training dataset version 2 - baseline reference with 10 features covering customer demographics, financial metrics, and behavioral scores",
+      "dataset_type": "reference",
+      "row_count": 50000,
+      "column_count": 10,
+      "columns": [
+        {"name": "age", "dtype": "float64", "nullable": false},
+        {"name": "income", "dtype": "float64", "nullable": false},
+        {"name": "credit_score", "dtype": "float64", "nullable": false},
+        {"name": "account_balance", "dtype": "float64", "nullable": true},
+        {"name": "transaction_count", "dtype": "float64", "nullable": false},
+        {"name": "avg_transaction_amt", "dtype": "float64", "nullable": false},
+        {"name": "tenure_months", "dtype": "float64", "nullable": false},
+        {"name": "risk_score", "dtype": "float64", "nullable": true},
+        {"name": "region", "dtype": "object", "nullable": false},
+        {"name": "account_type", "dtype": "object", "nullable": false}
+      ],
+      "statistics": {
+        "age": {"mean": 42.5, "std": 14.2, "min_val": 18.0, "max_val": 85.0, "count": 50000, "null_count": 0, "distribution": [0.04, 0.08, 0.12, 0.16, 0.18, 0.15, 0.11, 0.08, 0.05, 0.03]},
+        "income": {"mean": 65000.0, "std": 28000.0, "min_val": 15000.0, "max_val": 250000.0, "count": 50000, "null_count": 0, "distribution": [0.06, 0.10, 0.14, 0.18, 0.17, 0.13, 0.09, 0.06, 0.04, 0.03]},
+        "credit_score": {"mean": 720.0, "std": 65.0, "min_val": 300.0, "max_val": 850.0, "count": 50000, "null_count": 0, "distribution": [0.02, 0.04, 0.06, 0.10, 0.15, 0.22, 0.20, 0.12, 0.06, 0.03]},
+        "account_balance": {"mean": 15000.0, "std": 12000.0, "min_val": 0.0, "max_val": 100000.0, "count": 50000, "null_count": 250, "distribution": [0.12, 0.15, 0.14, 0.12, 0.11, 0.10, 0.09, 0.07, 0.06, 0.04]},
+        "transaction_count": {"mean": 45.0, "std": 22.0, "min_val": 0.0, "max_val": 200.0, "count": 50000, "null_count": 0, "distribution": [0.05, 0.08, 0.12, 0.15, 0.18, 0.16, 0.12, 0.07, 0.04, 0.03]},
+        "avg_transaction_amt": {"mean": 125.0, "std": 85.0, "min_val": 5.0, "max_val": 1000.0, "count": 50000, "null_count": 0, "distribution": [0.08, 0.14, 0.18, 0.16, 0.14, 0.11, 0.08, 0.05, 0.04, 0.02]},
+        "tenure_months": {"mean": 36.0, "std": 24.0, "min_val": 1.0, "max_val": 120.0, "count": 50000, "null_count": 0, "distribution": [0.10, 0.12, 0.14, 0.13, 0.12, 0.11, 0.10, 0.08, 0.06, 0.04]},
+        "risk_score": {"mean": 0.35, "std": 0.18, "min_val": 0.0, "max_val": 1.0, "count": 50000, "null_count": 500, "distribution": [0.15, 0.18, 0.16, 0.14, 0.12, 0.10, 0.07, 0.04, 0.02, 0.02]},
+        "region": {"count": 50000, "null_count": 0, "unique_count": 5, "top_values": {"North": 12000, "South": 11000, "East": 10500, "West": 9500, "Central": 7000}},
+        "account_type": {"count": 50000, "null_count": 0, "unique_count": 3, "top_values": {"Savings": 22000, "Checking": 18000, "Premium": 10000}}
+      }
+    },
+    {
+      "seed_id": "prod_week45",
+      "name": "production_week45",
+      "description": "Production inference data from week 45 - current dataset showing potential drift in income, risk scores, and regional distribution",
+      "dataset_type": "current",
+      "row_count": 42000,
+      "column_count": 11,
+      "columns": [
+        {"name": "age", "dtype": "float64", "nullable": false},
+        {"name": "income", "dtype": "float64", "nullable": false},
+        {"name": "credit_score", "dtype": "float64", "nullable": false},
+        {"name": "account_balance", "dtype": "float64", "nullable": true},
+        {"name": "transaction_count", "dtype": "float64", "nullable": false},
+        {"name": "avg_transaction_amt", "dtype": "float64", "nullable": false},
+        {"name": "tenure_months", "dtype": "float64", "nullable": false},
+        {"name": "risk_score", "dtype": "float64", "nullable": false},
+        {"name": "region", "dtype": "object", "nullable": false},
+        {"name": "account_type", "dtype": "object", "nullable": false},
+        {"name": "channel", "dtype": "object", "nullable": true}
+      ],
+      "statistics": {
+        "age": {"mean": 44.1, "std": 15.8, "min_val": 18.0, "max_val": 90.0, "count": 42000, "null_count": 0, "distribution": [0.03, 0.07, 0.10, 0.14, 0.17, 0.16, 0.13, 0.10, 0.06, 0.04]},
+        "income": {"mean": 72000.0, "std": 32000.0, "min_val": 12000.0, "max_val": 300000.0, "count": 42000, "null_count": 0, "distribution": [0.04, 0.07, 0.10, 0.14, 0.16, 0.15, 0.13, 0.09, 0.07, 0.05]},
+        "credit_score": {"mean": 715.0, "std": 70.0, "min_val": 280.0, "max_val": 850.0, "count": 42000, "null_count": 0, "distribution": [0.03, 0.05, 0.07, 0.11, 0.14, 0.20, 0.18, 0.12, 0.06, 0.04]},
+        "account_balance": {"mean": 18500.0, "std": 14000.0, "min_val": 0.0, "max_val": 120000.0, "count": 42000, "null_count": 180, "distribution": [0.10, 0.12, 0.13, 0.12, 0.11, 0.11, 0.10, 0.09, 0.07, 0.05]},
+        "transaction_count": {"mean": 52.0, "std": 28.0, "min_val": 0.0, "max_val": 250.0, "count": 42000, "null_count": 0, "distribution": [0.04, 0.06, 0.10, 0.13, 0.16, 0.17, 0.14, 0.10, 0.06, 0.04]},
+        "avg_transaction_amt": {"mean": 142.0, "std": 95.0, "min_val": 3.0, "max_val": 1200.0, "count": 42000, "null_count": 0, "distribution": [0.06, 0.11, 0.15, 0.16, 0.15, 0.13, 0.10, 0.07, 0.04, 0.03]},
+        "tenure_months": {"mean": 38.0, "std": 26.0, "min_val": 1.0, "max_val": 130.0, "count": 42000, "null_count": 0, "distribution": [0.09, 0.11, 0.13, 0.13, 0.12, 0.12, 0.10, 0.09, 0.07, 0.04]},
+        "risk_score": {"mean": 0.45, "std": 0.22, "min_val": 0.0, "max_val": 1.0, "count": 42000, "null_count": 0, "distribution": [0.08, 0.12, 0.14, 0.15, 0.14, 0.13, 0.10, 0.07, 0.04, 0.03]},
+        "region": {"count": 42000, "null_count": 0, "unique_count": 5, "top_values": {"North": 10500, "South": 9800, "East": 8400, "West": 8200, "Central": 5100}},
+        "account_type": {"count": 42000, "null_count": 0, "unique_count": 3, "top_values": {"Savings": 16000, "Checking": 16500, "Premium": 9500}},
+        "channel": {"count": 42000, "null_count": 200, "unique_count": 3, "top_values": {"online": 22000, "mobile": 14000, "branch": 5800}}
+      }
+    }
+  ],
+  "drift_jobs": [
+    {
+      "reference_seed_id": "train_v2",
+      "current_seed_id": "prod_week45",
+      "status": "completed",
+      "overall_drift_score": 0.1842,
+      "drift_severity": "low",
+      "drifted_feature_count": 4,
+      "total_feature_count": 10,
+      "schema_changes_count": 2,
+      "summary": "Compared 10 features between 'training_data_v2' and 'production_week45'. 4/10 features show drift (threshold=0.2). 2 schema change(s) detected.",
+      "feature_drifts": [
+        {
+          "feature_name": "age",
+          "feature_type": "numeric",
+          "psi_score": 0.0312,
+          "ks_statistic": 0.0285,
+          "ks_p_value": 0.8421,
+          "mean_shift_pct": 3.76,
+          "std_shift_pct": 11.27,
+          "ref_mean": 42.5, "ref_std": 14.2, "cur_mean": 44.1, "cur_std": 15.8,
+          "ref_min": 18.0, "ref_max": 85.0, "cur_min": 18.0, "cur_max": 90.0,
+          "ref_distribution": [0.04, 0.08, 0.12, 0.16, 0.18, 0.15, 0.11, 0.08, 0.05, 0.03],
+          "cur_distribution": [0.03, 0.07, 0.10, 0.14, 0.17, 0.16, 0.13, 0.10, 0.06, 0.04],
+          "drift_score": 0.0299,
+          "drift_severity": "none",
+          "is_drifted": false
+        },
+        {
+          "feature_name": "income",
+          "feature_type": "numeric",
+          "psi_score": 0.0845,
+          "ks_statistic": 0.0712,
+          "ks_p_value": 0.4215,
+          "mean_shift_pct": 10.77,
+          "std_shift_pct": 14.29,
+          "ref_mean": 65000.0, "ref_std": 28000.0, "cur_mean": 72000.0, "cur_std": 32000.0,
+          "ref_min": 15000.0, "ref_max": 250000.0, "cur_min": 12000.0, "cur_max": 300000.0,
+          "ref_distribution": [0.06, 0.10, 0.14, 0.18, 0.17, 0.13, 0.09, 0.06, 0.04, 0.03],
+          "cur_distribution": [0.04, 0.07, 0.10, 0.14, 0.16, 0.15, 0.13, 0.09, 0.07, 0.05],
+          "drift_score": 0.0779,
+          "drift_severity": "none",
+          "is_drifted": false
+        },
+        {
+          "feature_name": "credit_score",
+          "feature_type": "numeric",
+          "psi_score": 0.0198,
+          "ks_statistic": 0.0165,
+          "ks_p_value": 0.9012,
+          "mean_shift_pct": 0.69,
+          "std_shift_pct": 7.69,
+          "ref_mean": 720.0, "ref_std": 65.0, "cur_mean": 715.0, "cur_std": 70.0,
+          "ref_min": 300.0, "ref_max": 850.0, "cur_min": 280.0, "cur_max": 850.0,
+          "ref_distribution": [0.02, 0.04, 0.06, 0.10, 0.15, 0.22, 0.20, 0.12, 0.06, 0.03],
+          "cur_distribution": [0.03, 0.05, 0.07, 0.11, 0.14, 0.20, 0.18, 0.12, 0.06, 0.04],
+          "drift_score": 0.0182,
+          "drift_severity": "none",
+          "is_drifted": false
+        },
+        {
+          "feature_name": "account_balance",
+          "feature_type": "numeric",
+          "psi_score": 0.0423,
+          "ks_statistic": 0.0380,
+          "ks_p_value": 0.6543,
+          "mean_shift_pct": 23.33,
+          "std_shift_pct": 16.67,
+          "ref_mean": 15000.0, "ref_std": 12000.0, "cur_mean": 18500.0, "cur_std": 14000.0,
+          "ref_min": 0.0, "ref_max": 100000.0, "cur_min": 0.0, "cur_max": 120000.0,
+          "ref_distribution": [0.12, 0.15, 0.14, 0.12, 0.11, 0.10, 0.09, 0.07, 0.06, 0.04],
+          "cur_distribution": [0.10, 0.12, 0.13, 0.12, 0.11, 0.11, 0.10, 0.09, 0.07, 0.05],
+          "drift_score": 0.0402,
+          "drift_severity": "none",
+          "is_drifted": false
+        },
+        {
+          "feature_name": "transaction_count",
+          "feature_type": "numeric",
+          "psi_score": 0.0534,
+          "ks_statistic": 0.0489,
+          "ks_p_value": 0.5812,
+          "mean_shift_pct": 15.56,
+          "std_shift_pct": 27.27,
+          "ref_mean": 45.0, "ref_std": 22.0, "cur_mean": 52.0, "cur_std": 28.0,
+          "ref_min": 0.0, "ref_max": 200.0, "cur_min": 0.0, "cur_max": 250.0,
+          "ref_distribution": [0.05, 0.08, 0.12, 0.15, 0.18, 0.16, 0.12, 0.07, 0.04, 0.03],
+          "cur_distribution": [0.04, 0.06, 0.10, 0.13, 0.16, 0.17, 0.14, 0.10, 0.06, 0.04],
+          "drift_score": 0.0512,
+          "drift_severity": "none",
+          "is_drifted": false
+        },
+        {
+          "feature_name": "avg_transaction_amt",
+          "feature_type": "numeric",
+          "psi_score": 0.0289,
+          "ks_statistic": 0.0253,
+          "ks_p_value": 0.7698,
+          "mean_shift_pct": 13.6,
+          "std_shift_pct": 11.76,
+          "ref_mean": 125.0, "ref_std": 85.0, "cur_mean": 142.0, "cur_std": 95.0,
+          "ref_min": 5.0, "ref_max": 1000.0, "cur_min": 3.0, "cur_max": 1200.0,
+          "ref_distribution": [0.08, 0.14, 0.18, 0.16, 0.14, 0.11, 0.08, 0.05, 0.04, 0.02],
+          "cur_distribution": [0.06, 0.11, 0.15, 0.16, 0.15, 0.13, 0.10, 0.07, 0.04, 0.03],
+          "drift_score": 0.0271,
+          "drift_severity": "none",
+          "is_drifted": false
+        },
+        {
+          "feature_name": "tenure_months",
+          "feature_type": "numeric",
+          "psi_score": 0.0112,
+          "ks_statistic": 0.0098,
+          "ks_p_value": 0.9345,
+          "mean_shift_pct": 5.56,
+          "std_shift_pct": 8.33,
+          "ref_mean": 36.0, "ref_std": 24.0, "cur_mean": 38.0, "cur_std": 26.0,
+          "ref_min": 1.0, "ref_max": 120.0, "cur_min": 1.0, "cur_max": 130.0,
+          "ref_distribution": [0.10, 0.12, 0.14, 0.13, 0.12, 0.11, 0.10, 0.08, 0.06, 0.04],
+          "cur_distribution": [0.09, 0.11, 0.13, 0.13, 0.12, 0.12, 0.10, 0.09, 0.07, 0.04],
+          "drift_score": 0.0105,
+          "drift_severity": "none",
+          "is_drifted": false
+        },
+        {
+          "feature_name": "risk_score",
+          "feature_type": "numeric",
+          "psi_score": 0.3215,
+          "ks_statistic": 0.2856,
+          "ks_p_value": 0.0023,
+          "mean_shift_pct": 28.57,
+          "std_shift_pct": 22.22,
+          "ref_mean": 0.35, "ref_std": 0.18, "cur_mean": 0.45, "cur_std": 0.22,
+          "ref_min": 0.0, "ref_max": 1.0, "cur_min": 0.0, "cur_max": 1.0,
+          "ref_distribution": [0.15, 0.18, 0.16, 0.14, 0.12, 0.10, 0.07, 0.04, 0.02, 0.02],
+          "cur_distribution": [0.08, 0.12, 0.14, 0.15, 0.14, 0.13, 0.10, 0.07, 0.04, 0.03],
+          "drift_score": 0.3036,
+          "drift_severity": "medium",
+          "is_drifted": true
+        },
+        {
+          "feature_name": "region",
+          "feature_type": "categorical",
+          "psi_score": 0.0245,
+          "ks_statistic": 0.0198,
+          "ks_p_value": 0.8123,
+          "mean_shift_pct": 2.14,
+          "std_shift_pct": 0.0,
+          "ref_distribution": [0.24, 0.22, 0.21, 0.19, 0.14],
+          "cur_distribution": [0.25, 0.2333, 0.2, 0.1952, 0.1214],
+          "drift_score": 0.0222,
+          "drift_severity": "none",
+          "is_drifted": false
+        },
+        {
+          "feature_name": "account_type",
+          "feature_type": "categorical",
+          "psi_score": 0.0567,
+          "ks_statistic": 0.0423,
+          "ks_p_value": 0.6234,
+          "mean_shift_pct": 3.81,
+          "std_shift_pct": 0.0,
+          "ref_distribution": [0.44, 0.36, 0.20],
+          "cur_distribution": [0.381, 0.393, 0.226],
+          "drift_score": 0.0495,
+          "drift_severity": "none",
+          "is_drifted": false
+        }
+      ],
+      "schema_changes": [
+        {
+          "change_type": "added",
+          "column_name": "channel",
+          "ref_value": null,
+          "cur_value": "object",
+          "description": "Column 'channel' was added in current dataset with type 'object'"
+        },
+        {
+          "change_type": "nullability_changed",
+          "column_name": "risk_score",
+          "ref_value": "True",
+          "cur_value": "False",
+          "description": "Column 'risk_score' nullability changed from True to False"
+        }
+      ],
+      "alerts": [
+        {
+          "alert_type": "drift",
+          "severity": "medium",
+          "feature_name": "risk_score",
+          "message": "Feature 'risk_score' shows medium drift (score=0.3036, PSI=0.3215, KS=0.2856)",
+          "drift_score": 0.3036,
+          "acknowledged": false
+        },
+        {
+          "alert_type": "schema_change",
+          "severity": "medium",
+          "feature_name": "channel",
+          "message": "Schema change: added column 'channel' - Column 'channel' was added in current dataset with type 'object'",
+          "drift_score": 0.0,
+          "acknowledged": false
+        },
+        {
+          "alert_type": "schema_change",
+          "severity": "medium",
+          "feature_name": "risk_score",
+          "message": "Schema change: nullability_changed column 'risk_score' - Column 'risk_score' nullability changed from True to False",
+          "drift_score": 0.0,
+          "acknowledged": true
+        }
+      ]
+    }
+  ]
+}
