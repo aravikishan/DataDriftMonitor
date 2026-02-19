@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataDriftMonitor</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <div id="app">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <a href="#/" class="brand-link">
+                    <span class="brand-icon">&#x0394;</span>
+                    <span class="brand-text">DataDriftMonitor</span>
+                </a>
+            </div>
+            <div class="navbar-menu">
+                <a href="#/" class="nav-link" data-route="dashboard">Dashboard</a>
+                <a href="#/datasets" class="nav-link" data-route="datasets">Datasets</a>
+                <a href="#/compare" class="nav-link" data-route="compare">Compare</a>
+                <a href="#/alerts" class="nav-link" data-route="alerts">
+                    Alerts <span id="alert-badge" class="badge hidden">0</span>
+                </a>
+            </div>
+        </nav>
+        <main id="main-content" class="main-content">
+            <div class="loading-spinner">Loading...</div>
+        </main>
+        <footer class="footer">
+            <p>&copy; 2024 DataDriftMonitor &mdash; MLOps Drift Detection Platform</p>
+        </footer>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
