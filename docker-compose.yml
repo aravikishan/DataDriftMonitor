@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  data-drift-monitor:
+    build: .
+    container_name: data-drift-monitor
+    ports:
+      - "8038:8038"
+    environment:
+      - DRIFT_MONITOR_PORT=8038
+      - DRIFT_MONITOR_DEBUG=false
+    volumes:
+      - drift-data:/app/instance
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8038/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  drift-data:
